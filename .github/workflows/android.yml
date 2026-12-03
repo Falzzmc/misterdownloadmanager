@@ -167,11 +167,11 @@ jobs:
         with:
           gradle-version: ${{ env.GRADLE_VERSION }}
 
-      - name: Rust for Android
-        run: |
-          rustup show active-toolchain || rustup toolchain install
-          rustup target add x86_64-linux-android
-          cargo install cargo-ndk --version 4.1.2 --locked
+- name: Rust for Android
+  run: |
+    rustup show active-toolchain || rustup toolchain install
+    rustup target add x86_64-linux-android aarch64-linux-android
+    cargo install cargo-ndk --version 4.1.2 --locked
 
       - name: NDK
         run: |
@@ -204,9 +204,8 @@ jobs:
 
       # Both editions, for the emulator (x86_64), optimised without the release build's
       # whole-program optimisation (the android-ci profile, Cargo.toml).
-      - name: Debug APKs (full and play)
-        run: gradle -p android assembleFullDebug assemblePlayDebug -Pmdm.abis=x86_64 -Pmdm.cargoProfile=android-ci --no-daemon
-
+     - name: Debug APKs (full and play)
+  run: gradle -p android assembleFullDebug assemblePlayDebug -Pmdm.abis=arm64-v8a,x86_64 -Pmdm.cargoProfile=android-ci --no-daemon
       - name: APKs' contents
         run: |
           for f in full play; do
